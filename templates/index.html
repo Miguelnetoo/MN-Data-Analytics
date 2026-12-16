@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MN Data Analytics</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">MN</span>
+            <span>DATA<span class="green">ANALYTICS</span></span>
+        </a>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Sistema online
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="hero">
+
+            <span class="eyebrow">INTELLIGENCE & DATA</span>
+
+            <h1>
+                Transforme dados em
+                <span class="green">decisões.</span>
+            </h1>
+
+            <p>
+                Envie seus arquivos CSV e descubra indicadores,
+                padrões e informações importantes automaticamente.
+            </p>
+
+        </section>
+
+
+        <!-- IMPORTAÇÃO -->
+        <section class="upload-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">ANÁLISE DE DADOS</span>
+                    <h2>Importar arquivo</h2>
+                </div>
+
+                <span class="file-format">CSV · Máximo 20 MB</span>
+
+            </div>
+
+
+            <label class="upload-area" for="csvFile">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Selecione seu arquivo CSV</h3>
+
+                <p>
+                    Arraste seu arquivo para cá ou clique para procurar.
+                </p>
+
+                <span class="browse-button">
+                    Selecionar arquivo
+                </span>
+
+                <span id="fileName" class="file-name">
+                    Nenhum arquivo selecionado
+                </span>
+
+            </label>
+
+
+            <input
+                type="file"
+                id="csvFile"
+                accept=".csv"
+                hidden
+            >
+
+
+            <button
+                id="uploadButton"
+                class="primary-button"
+                disabled
+            >
+                Analisar dados
+            </button>
+
+
+            <p id="uploadMessage" class="message"></p>
+
+        </section>
+
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard hidden">
+
+
+            <!-- CABEÇALHO DO DASHBOARD -->
+            <div class="dashboard-heading">
+
+                <div>
+
+                    <span class="eyebrow">VISÃO GERAL</span>
+
+                    <h2>Dashboard analítico</h2>
+
+                    <p id="fileInfo"></p>
+
+                </div>
+
+                <span class="analysis-tag">
+                    ANÁLISE CONCLUÍDA
+                </span>
+
+            </div>
+
+
+
+            <!-- INDICADORES -->
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+
+                    <span>Total de registros</span>
+
+                    <strong id="totalRows">0</strong>
+
+                    <small>Linhas analisadas</small>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>Total de colunas</span>
+
+                    <strong id="totalColumns">0</strong>
+
+                    <small>Variáveis identificadas</small>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>Valores ausentes</span>
+
+                    <strong id="missingValues">0</strong>
+
+                    <small>Dados não preenchidos</small>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>Registros duplicados</span>
+
+                    <strong id="duplicatedRows">0</strong>
+
+                    <small>Possíveis repetições</small>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- GRÁFICOS AUTOMÁTICOS -->
+            <section class="content-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="eyebrow">VISUALIZAÇÃO</span>
+
+                        <h2>Gráficos automáticos</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="chartsContainer"
+                    class="charts-grid"
+                ></div>
+
+            </section>
+
+
+
+            <!-- ANÁLISE NUMÉRICA -->
+            <section class="content-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="eyebrow">ESTATÍSTICAS</span>
+
+                        <h2>Análise das colunas numéricas</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Coluna</th>
+                                <th>Média</th>
+                                <th>Mediana</th>
+                                <th>Soma</th>
+                                <th>Mínimo</th>
+                                <th>Máximo</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="statisticsTable">
+
+                            <tr>
+                                <td colspan="6">
+                                    Envie um arquivo CSV para visualizar as estatísticas.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PRÉVIA DOS DADOS -->
+            <section class="content-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="eyebrow">DADOS</span>
+
+                        <h2>Prévia do arquivo</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead id="previewHead"></thead>
+
+                        <tbody id="previewBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRATAMENTO DE DADOS -->
+            <section class="content-panel cleaning-panel">
+
+                <div class="panel-heading cleaning-heading">
+                    <div>
+                        <span class="eyebrow">DATA CLEANING</span>
+                        <h2>Tratamento de dados</h2>
+                        <p>Ferramentas para limpar, corrigir e organizar sua base.</p>
+                    </div>
+
+                    <span class="cleaning-icon">⚙</span>
+                </div>
+
+                <div class="cleaning-grid">
+
+                    <article class="cleaning-card">
+                        <div class="cleaning-card-icon">⧉</div>
+                        <h3>Remover duplicados</h3>
+                        <p>Identifique e remova registros repetidos da sua base.</p>
+                        <button id="removeDuplicates" class="cleaning-button">
+                            Remover duplicados
+                        </button>
+                    </article>
+
+                    <article class="cleaning-card">
+                        <div class="cleaning-card-icon">⌫</div>
+                        <h3>Remover linhas vazias</h3>
+                        <p>Exclua linhas que não possuem nenhum dado preenchido.</p>
+                        <button id="removeEmptyRows" class="cleaning-button">
+                            Remover linhas
+                        </button>
+                    </article>
+
+                    <article class="cleaning-card">
+                        <div class="cleaning-card-icon">✎</div>
+                        <h3>Limpar textos</h3>
+                        <p>Remova espaços extras no início e no final dos textos.</p>
+                        <button id="trimText" class="cleaning-button">
+                            Limpar espaços
+                        </button>
+                    </article>
+
+                    <article class="cleaning-card cleaning-card-fill">
+                        <div class="cleaning-card-icon">✚</div>
+                        <h3>Valores ausentes</h3>
+                        <p>Escolha como deseja tratar os dados não preenchidos.</p>
+
+                        <label for="cleanColumn">Coluna</label>
+                        <select id="cleanColumn">
+                            <option value="">Selecione uma coluna</option>
+                        </select>
+
+                        <label for="fillStrategy">Método de tratamento</label>
+                        <select id="fillStrategy">
+                            <option value="auto">Automático (moda)</option>
+                            <option value="mean">Preencher com média</option>
+                            <option value="median">Preencher com mediana</option>
+                            <option value="mode">Preencher com moda</option>
+                            <option value="zero">Preencher com zero</option>
+                            <option value="drop">Remover linhas</option>
+                        </select>
+
+                        <button id="fillMissing" class="cleaning-button">
+                            Aplicar tratamento
+                        </button>
+                    </article>
+
+                </div>
+
+                <div class="cleaning-footer">
+
+                    <div class="cleaning-footer-info">
+                        <strong>Gerenciar arquivo</strong>
+                        <span>Restaure os dados originais ou exporte o resultado.</span>
+                    </div>
+
+                    <div class="cleaning-actions">
+                        <button id="resetData" class="secondary-cleaning-button">
+                            ↺ Restaurar original
+                        </button>
+
+                        <button id="downloadData" class="cleaning-button download-button">
+                            ↓ Baixar CSV tratado
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="cleaningMessage" class="message"></p>
+
+            </section>
+
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <p>
+            MN Data Analytics · Desenvolvido por MN Lab
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>

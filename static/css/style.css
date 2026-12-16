@@ -1,0 +1,653 @@
+
+/* ========================================
+   MN DATA ANALYTICS
+   Tema: Dark + Green
+======================================== */
+
+:root {
+    --background: #080b0a;
+    --surface: #101512;
+    --surface-light: #151d18;
+    --border: #25342b;
+    --green: #39ff88;
+    --green-hover: #20df70;
+    --text: #f1f5f2;
+    --muted: #89958d;
+    --danger: #ff7777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.green {
+    color: var(--green);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   ESTRUTURA
+======================================== */
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.topbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    padding: 9px;
+    border-radius: 7px;
+    background: var(--green);
+    color: #07100a;
+    font-weight: 900;
+}
+
+.system-status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+/* ========================================
+   TEXTOS E TÍTULOS
+======================================== */
+
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h2 {
+    margin-top: 9px;
+    font-size: 21px;
+}
+
+.hero {
+    padding: 75px 0 55px;
+}
+
+.hero h1 {
+    margin: 18px 0;
+    font-size: clamp(32px, 5vw, 52px);
+}
+
+.hero p,
+.dashboard-heading p {
+    max-width: 650px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.dashboard {
+    margin-top: 65px;
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+    font-size: 27px;
+}
+
+.analysis-tag {
+    padding: 8px 12px;
+    border: 1px solid #28633d;
+    border-radius: 5px;
+    color: var(--green);
+    font-size: 11px;
+}
+
+/* ========================================
+   PAINÉIS
+======================================== */
+
+.upload-section,
+.content-panel {
+    margin-bottom: 28px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+}
+
+.section-heading,
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.file-format {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ========================================
+   IMPORTAÇÃO CSV
+======================================== */
+
+.upload-area {
+    min-height: 210px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #3a5844;
+    border-radius: 10px;
+    background: #0c120e;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-area:hover,
+.upload-area.dragging {
+    border-color: var(--green);
+    background: #101b13;
+}
+
+.upload-icon {
+    margin-bottom: 12px;
+    color: var(--green);
+    font-size: 32px;
+}
+
+.upload-area h3 {
+    margin-bottom: 9px;
+    font-size: 16px;
+}
+
+.upload-area p,
+.file-name {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.browse-button {
+    margin-top: 17px;
+    padding: 9px 17px;
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    color: var(--green);
+    font-size: 12px;
+}
+
+.file-name {
+    margin-top: 12px;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.primary-button,
+.cleaning-button,
+.secondary-cleaning-button {
+    min-height: 42px;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button,
+.cleaning-button {
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: #07100a;
+}
+
+.primary-button {
+    margin-top: 20px;
+    padding: 13px 22px;
+}
+
+.primary-button:hover,
+.cleaning-button:hover {
+    border-color: var(--green-hover);
+    background: var(--green-hover);
+}
+
+.primary-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.secondary-cleaning-button {
+    border: 1px solid #35443a;
+    background: #19221c;
+    color: var(--text);
+}
+
+.secondary-cleaning-button:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* ========================================
+   MENSAGENS
+======================================== */
+
+.message {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+/* ========================================
+   INDICADORES
+======================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.metric-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.metric-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric-card strong {
+    display: block;
+    margin: 15px 0 8px;
+    color: var(--green);
+    font-size: 32px;
+}
+
+.metric-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ========================================
+   GRÁFICOS
+======================================== */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.chart-card {
+    min-width: 0;
+    padding: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-light);
+}
+
+.chart {
+    width: 100%;
+    min-height: 320px;
+}
+
+.empty-charts {
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.chart-explanation {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 9px 9px;
+    background: #0c120e;
+}
+
+.chart-explanation h3 {
+    margin-bottom: 18px;
+    color: var(--green);
+    font-size: 15px;
+}
+
+.explanation-item {
+    margin-bottom: 15px;
+}
+
+.explanation-item:last-child {
+    margin-bottom: 0;
+}
+
+.explanation-item strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #e8f5eb;
+    font-size: 13px;
+}
+
+.explanation-item p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   TABELAS
+======================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--green);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+td {
+    color: #cbd5ce;
+}
+
+/* ========================================
+   TRATAMENTO DE DADOS
+======================================== */
+
+.cleaning-panel {
+    margin-top: 28px;
+}
+
+.cleaning-heading {
+    margin-bottom: 24px;
+}
+
+.cleaning-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cleaning-icon,
+.cleaning-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(57, 255, 136, 0.18);
+    background: rgba(57, 255, 136, 0.10);
+    color: var(--green);
+}
+
+.cleaning-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.cleaning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cleaning-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-light);
+    transition: 0.2s;
+}
+
+.cleaning-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(57, 255, 136, 0.45);
+}
+
+.cleaning-card-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.cleaning-card h3 {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.cleaning-card p {
+    min-height: 40px;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cleaning-card label {
+    margin-bottom: 7px;
+    color: #aab4ad;
+    font-size: 12px;
+}
+
+.cleaning-card select {
+    width: 100%;
+    margin-bottom: 13px;
+    padding: 11px 12px;
+    outline: none;
+    border: 1px solid #303d34;
+    border-radius: 8px;
+    background: #0b100d;
+    color: var(--text);
+}
+
+.cleaning-card select:focus {
+    border-color: var(--green);
+}
+
+.cleaning-card .cleaning-button {
+    width: 100%;
+    margin-top: auto;
+}
+
+.cleaning-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #0c120e;
+}
+
+.cleaning-footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cleaning-footer-info strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.cleaning-footer-info span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.cleaning-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.download-button {
+    white-space: nowrap;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+footer {
+    margin-top: 70px;
+    padding: 35px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 850px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .cleaning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cleaning-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cleaning-actions {
+        flex-direction: column;
+    }
+
+    .cleaning-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .container {
+        width: 92%;
+    }
+
+    .topbar {
+        padding: 0 4%;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .upload-section,
+    .content-panel {
+        padding: 18px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 15px;
+    }
+
+    .metric-card strong {
+        font-size: 25px;
+    }
+
+    .section-heading,
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
